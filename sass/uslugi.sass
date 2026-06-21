@@ -1,0 +1,302 @@
+// ==========================================
+// 1. Переменные цвета и шрифтов
+// ==========================================
+$primary: #0066ff
+$primary-dark: #0052cc
+$dark-blue: #0a1f4d
+$hero-bg: #E6E3E3
+$main-bg: #F2F2F8
+$text-dark: #1a2533
+$text-gray: #555555
+$white: #ffffff
+
+// Исправлено: удалено двойное присваивание $font-main: $font-main:
+$font-main: 'Exo 2', 'Open Sans', system-ui, sans-serif
+
+// ==========================================
+// 2. Базовые стили сброса
+// ==========================================
+*
+  box-sizing: border-box
+  margin: 0
+  padding: 0
+
+body
+  font-family: $font-main
+  color: $text-dark
+  background-color: $main-bg
+  line-height: 1.5
+
+// ==========================================
+// 3. Компоненты-хелперы и кнопки
+// ==========================================
+.container
+  max-width: 1140px
+  margin: 0 auto
+  padding: 0 20px
+
+
+.btn
+  display: inline-block
+  border: none
+  border-radius: 8px
+  background-color: $primary
+  color: $white
+  cursor: pointer
+  font-weight: 600
+  text-decoration: none
+  transition: all 0.3s ease
+  padding: 14px 32px
+
+  &:hover
+    background-color: $primary-dark
+
+  &--header
+    padding: 10px 20px
+    font-size: 14px
+
+  &--hero
+    background-color: $primary-dark
+    padding: 15px 35px
+    font-size: 16px
+    &:hover
+      background-color: lighten($dark-blue, 10%)
+
+  &--primary
+    background: $primary
+    color: $white
+    &:hover
+      background: $primary-dark
+
+  &--secondary
+    background: transparent
+    color: $text-dark
+    border: 2px solid $text-dark
+
+.section-title
+  font-size: 32px
+  font-weight: bold
+  text-align: center
+  margin-bottom: 40px
+
+// ==========================================
+// 4. Шапка сайта (Исправлено под ваш HTML)
+// ==========================================
+.header
+  background: $white
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07)
+  position: sticky
+  top: 0
+  z-index: 1000
+
+  // Исправлено: в HTML у вас класс header__container, а не header__inner
+  &__container
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 20px 0
+
+.logo img
+  height: 52px
+  display: block
+
+.nav
+  display: flex
+  gap: 35px
+  align-items: center
+
+  &__link
+    text-decoration: none
+    color: $text-dark
+    font-weight: 500
+    transition: color 0.3s
+
+    &:hover, &--active 
+      color: $primary
+
+// ==========================================
+// 5. Главный баннер (Hero)
+// ==========================================
+.hero
+  background-color: $hero-bg
+  padding: 60px 0
+  overflow: hidden
+
+  &__container
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 40px
+
+  &__content
+    max-width: 500px
+
+  &__title
+    font-size: 44px
+    font-weight: bold
+    margin-bottom: 20px
+
+  &__subtitle
+    font-size: 18px
+    color: $text-gray
+    margin-bottom: 30px
+
+  &__image
+    flex: 1
+    display: flex
+    justify-content: flex-end
+
+    img
+      width: 100%
+      max-width: 440px       // Этот лимит делает её идеального размера, как на скрине
+      height: auto
+      aspect-ratio: 4 / 3    // Делает пропорции точь-в-точь как на вашем образце
+      object-fit: cover      // Картинка не сжимается, а аккуратно подрезается по краям
+      border-radius: 16px    // Закругляет углы самой фотографии
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) // Красивая мягкая тень
+
+// ==========================================
+// 6. Сетка услуг
+// ==========================================
+.services
+  padding: 80px 0
+
+  &__grid
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: 30px
+
+.service-card
+  // Исправлено: заменено на $white для соответствия макету карточек
+  background: $white
+  padding: 40px
+  border-radius: 8px
+  display: flex
+  gap: 25px
+
+  &__icon
+    font-size: 32px // Добавлено для отображения эмодзи-иконок
+    flex-shrink: 0
+
+  &__title
+    font-size: 20px
+    font-weight: bold
+    margin-bottom: 15px
+
+  &__list
+    list-style: none
+
+    li
+      position: relative
+      padding-left: 15px
+      margin-bottom: 8px
+      // Исправлено: переменная заменена на $text-gray
+      color: $text-gray
+      font-size: 14px
+
+      &::before
+        content: ""
+        width: 4px
+        height: 4px
+        // Исправлено: переменная заменена на $primary
+        background-color: $primary
+        border-radius: 50%
+        position: absolute
+        left: 0
+        top: 8px
+
+// ==========================================
+// 7. Блок преимуществ
+// ==========================================
+.advantages
+  padding: 40px 0 80px 0
+
+  &__list
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+.advantage-item
+  // Исправлено: заменено на $white, как на макете скриншота
+  background: $white
+  padding: 25px 30px
+  border-radius: 8px
+  display: flex
+  align-items: flex-start
+  gap: 20px
+
+  &__icon
+    font-size: 24px // Добавлено для эмодзи
+    flex-shrink: 0
+    background-color: rgba($primary, 0.1)
+    border-radius: 8px
+    padding: 10px
+    line-height: 1
+
+  &__text
+    flex: 1
+
+  &__title
+    font-size: 18px
+    font-weight: bold
+    margin-bottom: 5px
+
+  &__descr
+    font-size: 14px
+    // Исправлено: заменено на $text-gray
+    color: $text-gray
+
+// ==========================================
+// 8. Подвал сайта (Footer)
+// ==========================================
+.footer
+  background: $dark-blue
+  color: white
+  padding: 80px 0 40px
+
+  &__inner
+    display: grid
+    grid-template-columns: 1fr 1fr 1fr
+    gap: 50px
+    align-items: center
+
+    img
+      height: 60px
+      width: auto
+      display: block
+// ==========================================
+// 9. Адаптивность для мобильных экранов
+// ==========================================
+@media (max-width: 768px)
+  // Исправлено: селекторы приведены в соответствие с вашим HTML структурой
+  .header__container, .hero__container, .footer__inner
+    flex-direction: column
+    text-align: center
+    gap: 20px
+
+  .footer__inner
+    grid-template-columns: 1fr
+
+  .logo
+    justify-content: center
+
+  .nav
+    flex-direction: column
+    gap: 15px
+
+  .hero__image
+    justify-content: center
+
+  .services__grid
+    grid-template-columns: 1fr
+
+  .service-card, .advantage-item
+    flex-direction: column
+    align-items: center
+    text-align: center
+  
+  .service-card__list li
+    padding-left: 0
+    &::before
+      display: none
+

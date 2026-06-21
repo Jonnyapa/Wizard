@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Exo 2", "Open Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1a2533;
+  background: #F2F2F8;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= HEADER ================= */
+.header {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.logo img {
+  height: 52px;
+}
+
+.nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: #1a2533;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav__link:hover, .nav__link.active {
+  color: #0066ff;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn--primary {
+  background: #0066ff;
+  color: white;
+}
+.btn--primary:hover {
+  background: #0052cc;
+}
+.btn--secondary {
+  background: transparent;
+  color: #333;
+  border: 2px solid #333;
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: #E6E3E3;
+  padding: 120px 0 100px;
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero__text h1 {
+  font-size: 3.2rem;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero__subtitle {
+  font-size: 1.25rem;
+  color: #555555;
+  margin-bottom: 40px;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero__image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  display: block;
+  margin: 0 auto;
+  -o-object-fit: cover;
+     object-fit: cover;
+  aspect-ratio: 4/3;
+}
+
+/* ================= CONTACTS PAGE ================= */
+.contacts-page {
+  padding: 80px 0 120px 0;
+  background: #F2F2F8;
+}
+.contacts-page__title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+}
+.contacts-page__grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contacts-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contacts-card__text {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1a2533;
+  font-weight: 500;
+}
+.contacts-card__link {
+  font-size: 1.1rem;
+  color: #1a2533;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.contacts-card__link:hover {
+  color: #0066ff;
+}
+
+.map-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.map-block__header {
+  background: #ffffff;
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  text-align: center;
+}
+.map-block__header h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 600;
+  color: #1a2533;
+}
+.map-block__wrapper {
+  background: #ffffff;
+  height: 480px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+.map-block__wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #0a1f4d;
+  color: white;
+  padding: 80px 0 40px;
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.footer__inner img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+/* ================= CONTACTS RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .hero__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .contacts-page__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer {
+    padding: 50px 0 25px;
+  }
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .nav {
+    gap: 20px;
+    font-size: 0.95rem;
+  }
+  .header__inner {
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  .footer {
+    padding: 40px 0 20px;
+  }
+}/*# sourceMappingURL=kontakty.css.map */

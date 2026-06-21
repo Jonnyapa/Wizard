@@ -1,0 +1,22 @@
+{
+  "liveSassCompile.settings.formats": [
+    {
+      "format": "expanded",
+      "extensionName": ".css",
+      "savePath": "/css",
+      "savePathRelativeToRoot": true
+    }
+  ],
+  "liveSassCompile.settings.generateMap": true,
+  "liveSassCompile.settings.autoprefix": false,
+
+  "liveSassCompile.settings.excludeList": [
+    "**/node_modules/**",
+    "**/.vscode/**",
+    "/css/**",
+    "**/*.css",
+    "**/*.min.css"
+  ],
+
+  "liveSassCompile.settings.root": ""
+}
